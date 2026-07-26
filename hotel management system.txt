@@ -1,0 +1,241 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int choice;
+    int roomNo;
+    int days;
+    int bill = 0;
+
+    int Status[15] =
+    {
+        0,0,0,0,0,
+        0,0,0,0,0,
+        0,0,0,0,0
+    };
+
+    string customer[15];
+
+    string roomType[15] =
+    {
+        "Single Room",
+        "Single Room",
+        "Single Room",
+        "Single Room",
+        "Single Room",
+
+        "Single Room",
+        "Single Room",
+        "Single Room",
+        "Single Room",
+        "Single Room",
+
+        "Double Room",
+        "Double Room",
+        "Double Room",
+        "Double Room",
+        "Double Room"
+    };
+
+    string checkIn[15];
+    string checkOut[15];
+
+    do
+    {
+        cout << "\n========== HOTEL MANAGEMENT SYSTEM ==========\n";
+
+        cout << "1. Show Rooms\n";
+        cout << "2. Book Room\n";
+        cout << "3. Check Customer\n";
+        cout << "4. Checkout Customer\n";
+        cout << "5. Exit\n";
+
+        cout << "Enter Choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+
+            // SHOW ROOMS
+        case 1:
+        {
+            cout << "\n========== ROOM STATUS ==========\n";
+
+            for (int i = 0; i < 15; i++)
+            {
+                cout << "\nRoom " << i + 1 << endl;
+
+                cout << "Type   : "
+                    << roomType[i] << endl;
+
+                if (Status[i] == 0)
+                {
+                    cout << "Status : Available" << endl;
+                }
+
+                else
+                {
+                    cout << "Status : Booked" << endl;
+
+                    cout << "Customer : "
+                        << customer[i] << endl;
+                }
+            }
+
+            break;
+        }
+
+        // BOOK ROOM
+        case 2:
+        {
+            cout << "Enter Room Number (1-15): ";
+            cin >> roomNo;
+
+            if (roomNo < 1 || roomNo > 15)
+            {
+                cout << "Invalid Room Number" << endl;
+                break;
+            }
+
+            if (Status[roomNo - 1] == 0)
+            {
+                cout << "Enter Customer Name: ";
+                cin >> customer[roomNo - 1];
+
+                cout << "Enter Check-In Date: ";
+                cin >> checkIn[roomNo - 1];
+
+                cout << "Enter Check-Out Date: ";
+                cin >> checkOut[roomNo - 1];
+
+                Status[roomNo - 1] = 1;
+
+                cout << "Room Booked Successfully" << endl;
+            }
+
+            else
+            {
+                cout << "Room Already Booked" << endl;
+            }
+
+            break;
+        }
+
+        // CHECK CUSTOMER
+        case 3:
+        {
+            cout << "Enter Room Number (1-15): ";
+            cin >> roomNo;
+
+            if (roomNo < 1 || roomNo > 15)
+            {
+                cout << "Invalid Room Number" << endl;
+                break;
+            }
+
+            if (Status[roomNo - 1] == 1)
+            {
+                cout << "\n===== CHECK SUCCESSFUL =====\n";
+
+                cout << "\n===== BOOKING DETAILS =====\n";
+
+                cout << "Customer Name : "
+                    << customer[roomNo - 1] << endl;
+
+                cout << "Room Type : "
+                    << roomType[roomNo - 1] << endl;
+
+                cout << "Check-In Date : "
+                    << checkIn[roomNo - 1] << endl;
+
+                cout << "Check-Out Date : "
+                    << checkOut[roomNo - 1] << endl;
+            }
+
+            else
+            {
+                cout << "Room Is Empty" << endl;
+            }
+
+            break;
+        }
+
+        // CHECKOUT CUSTOMER
+        case 4:
+        {
+            cout << "Enter Room Number (1-15): ";
+            cin >> roomNo;
+
+            if (roomNo < 1 || roomNo > 15)
+            {
+                cout << "Invalid Room Number" << endl;
+                break;
+            }
+
+            if (Status[roomNo - 1] == 1)
+            {
+                cout << "Enter Number of Days Stayed: ";
+                cin >> days;
+
+                if (roomType[roomNo - 1] == "Single Room")
+                {
+                    bill = days * 2000;
+                }
+
+                else if (roomType[roomNo - 1] == "Double Room")
+                {
+                    bill = days * 4000;
+                }
+
+                cout << "\n========== HOTEL BILL ==========\n";
+
+                cout << "Customer Name : "
+                    << customer[roomNo - 1] << endl;
+
+                cout << "Room Type : "
+                    << roomType[roomNo - 1] << endl;
+
+                cout << "Days Stayed : "
+                    << days << endl;
+
+                cout << "Total Bill : "
+                    << bill << endl;
+
+                Status[roomNo - 1] = 0;
+
+                customer[roomNo - 1] = "";
+
+                checkIn[roomNo - 1] = "";
+
+                checkOut[roomNo - 1] = "";
+
+                cout << "Customer Checked Out Successfully" << endl;
+            }
+
+            else
+            {
+                cout << "Room Is Empty" << endl;
+            }
+
+            break;
+        }
+
+        // EXIT
+        case 5:
+        {
+            cout << "Exiting System..." << endl;
+            break;
+        }
+
+        default:
+        {
+            cout << "Invalid Choice" << endl;
+        }
+
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
